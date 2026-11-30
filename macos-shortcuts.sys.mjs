@@ -6,8 +6,8 @@ let native;
 function openNative() {
   if (native) return native;
   if (Services.appinfo.OS !== "Darwin" ||
-      Services.appinfo.platformVersion.split(".")[0] !== "159") {
-    throw new Error("Native shortcut bridge supports macOS Gecko 159 only");
+      !["159", "161"].includes(Services.appinfo.platformVersion.split(".")[0])) {
+    throw new Error("Native shortcut bridge supports macOS Gecko 159 and 161 only");
   }
   const { ctypes } = ChromeUtils.importESModule("resource://gre/modules/ctypes.sys.mjs");
   const uri = Services.io.newURI(

@@ -40,7 +40,7 @@ The switcher uses Zen's existing preview list and pending-tab rules. It skips th
 
 ### Optional macOS bridge
 
-This is a local installation for macOS and Gecko 159 (Zen 1.24b). Sine's normal installer does not install the compiled library. With Xcode Command Line Tools installed:
+This is a local installation for macOS and Gecko 159 or 161 (Zen 1.24b or 1.25b). Sine's normal installer does not install the compiled library. With Xcode Command Line Tools installed:
 
 1. Run `./native/build.sh` in this checkout. It builds and ad-hoc signs a universal arm64/x86_64 library.
 2. Quit Zen normally.
