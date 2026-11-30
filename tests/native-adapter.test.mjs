@@ -81,7 +81,7 @@ test('native ABI, version, invalid handle, and registration errors leave no fals
   const window = wrongABI.window('0x1234');
   assert.throws(() => wrongABI.api.setWindow(window, true), /bridge ABI/);
   assert.equal(wrongABI.closes, 1, 'close only before hooks can be installed');
-  const wrongVersion = harness({ platformVersion: '160.0' });
+  const wrongVersion = harness({ platformVersion: '162.0' });
   assert.throws(() => wrongVersion.api.setWindow(window, true), /Gecko 159/);
   assert.equal(wrongVersion.opens, 0);
   const invalidHandle = harness();

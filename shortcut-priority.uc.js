@@ -392,7 +392,7 @@
   function nativeSwitcherEligible() {
     const key = document.getElementById("key_zsp_tabSwitcher_forward");
     if (disposed || !isMac ||
-        Services.appinfo?.platformVersion?.split(".")[0] !== "159" ||
+        !["159", "161"].includes(Services.appinfo?.platformVersion?.split(".")[0]) ||
         !getBool(PREF_ENABLED, true) || !switcherKeyset?.parentNode ||
         key?.parentElement !== switcherKeyset ||
         key.getAttribute("disabled") == "true" ||

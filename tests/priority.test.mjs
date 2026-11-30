@@ -387,7 +387,7 @@ test('compiled bridge registration follows the exact binding, priority, enable s
     },
     status: () => ({ loaded: true, registered: calls.at(-1) === true }),
   };
-  h = harness({ platformVersion: '159.0.1', nativeBridge });
+  h = harness({ platformVersion: '161.0', nativeBridge });
   const key = h.bind('forward');
   const observer = h.mutations.find(item => item.target === key.parentNode);
   observer.callback([]);
@@ -431,7 +431,7 @@ test('compiled bridge registration follows the exact binding, priority, enable s
 test('compiled bridge stays unloaded on unsupported engines and missing libraries fail gracefully', () => {
   let imports = 0;
   const nativeBridge = { setWindow() { imports++; }, status: () => ({}) };
-  for (const options of [{ platformVersion: '160.0' }, { platform: 'linux', platformVersion: '159.0' }]) {
+  for (const options of [{ platformVersion: '162.0' }, { platform: 'linux', platformVersion: '159.0' }]) {
     const h = harness({ ...options, nativeBridge });
     h.bind('forward');
     h.api.applyAll();
